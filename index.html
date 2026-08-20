@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oshu × Achu — Six Months</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+    --red: #b91c3c;
+    --deep-red: #5e1024;
+    --black: #070509;
+    --lavender: #a78bfa;
+    --rose: #d6a0ad;
+    --white: #fff8fb;
+    --gold: #d9b37c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ---------- BACKGROUND ---------- */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(185,28,60,.16), transparent 30%),
+        radial-gradient(circle at 80% 30%, rgba(167,139,250,.12), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(214,160,173,.1), transparent 35%),
+        #070509;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .22;
+    animation: drift 14s infinite alternate ease-in-out;
+}
+
+.orb.one {
+    width: 300px;
+    height: 300px;
+    background: #b91c3c;
+    left: -100px;
+    top: 10%;
+}
+
+.orb.two {
+    width: 350px;
+    height: 350px;
+    background: #7c3aed;
+    right: -120px;
+    top: 35%;
+    animation-delay: -4s;
+}
+
+.orb.three {
+    width: 250px;
+    height: 250px;
+    background: #d6a0ad;
+    left: 35%;
+    bottom: -100px;
+    animation-delay: -7s;
+}
+
+@keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to { transform: translate(40px,-30px) scale(1.15); }
+}
+
+/* ---------- PARTICLES ---------- */
+
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -2;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: .5;
+    animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+    from {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+    15% { opacity: .6; }
+    85% { opacity: .6; }
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* ---------- HERO ---------- */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: heroIn 1.8s ease forwards;
+}
+
+@keyframes heroIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.small-title {
+    text-transform: uppercase;
+    letter-spacing: 7px;
+    color: var(--rose);
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(70px, 14vw, 150px);
+    font-weight: 500;
+    line-height: .8;
+}
+
+.hero h1 span {
+    color: var(--red);
+    font-style: italic;
+}
+
+.hero-subtitle {
+    margin-top: 35px;
+    color: #d7ccd2;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.date {
+    margin-top: 15px;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.enter-btn {
+    margin-top: 45px;
+    border: 1px solid rgba(214,160,173,.5);
+    background: rgba(255,255,255,.04);
+    color: white;
+    padding: 15px 32px;
+    border-radius: 50px;
+    cursor: pointer;
+    letter-spacing: 3px;
+    font-size: 11px;
+    transition: .4s;
+    backdrop-filter: blur(15px);
+}
+
+.enter-btn:hover {
+    background: rgba(185,28,60,.25);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 40px rgba(185,28,60,.25);
+}
+
+/* ---------- GENERAL ---------- */
+
+section {
+    padding: 120px 7%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-label {
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    color: var(--rose);
+    font-size: 10px;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px, 7vw, 80px);
+    font-weight: 500;
+    margin-bottom: 50px;
+}
+
+.section-title span {
+    color: var(--red);
+    font-style: italic;
+}
+
+/* ---------- INTRO ---------- */
+
+.intro {
+    text-align: center;
+}
+
+.intro-text {
+    max-width: 700px;
+    margin: auto;
+    color: #cfc5cb;
+    line-height: 2;
+    font-size: 15px;
+}
+
+/* ---------- COUNTERS ---------- */
+
+.counter-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.counter {
+    padding: 40px 20px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.08);
+    background: rgba(255,255,255,.025);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+}
+
+.counter-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 55px;
+    color: var(--rose);
+}
+
+.counter-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #aaa;
+}
+
+/* ---------- TIMELINE ---------- */
+
+.timeline {
+    position: relative;
+    max-width: 850px;
+    margin: auto;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(
+        transparent,
+        var(--red),
+        var(--rose),
+        var(--red),
+        transparent
+    );
+}
+
+.timeline-item {
+    width: 50%;
+    padding: 25px;
+    position: relative;
+}
+
+.timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-item:nth-child(even) {
+    left: 50%;
+}
+
+.timeline-card {
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.08);
+    backdrop-filter: blur(15px);
+}
+
+.timeline-date {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.timeline-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.timeline-card p {
+    color: #aaa;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+/* ---------- MEMORY SCRAPBOOK ---------- */
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.memory {
+    height: 360px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.memory-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform .8s;
+    transform-style: preserve-3d;
+    position: relative;
+}
+
+.memory.flipped .memory-inner {
+    transform: rotateY(180deg);
+}
+
+.memory-front,
+.memory-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.memory-front {
+    background: #111;
+    border: 1px solid rgba(255,255,255,.1);
+}
+
+.memory-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8e838a;
+    background:
+        linear-gradient(135deg, rgba(185,28,60,.15), rgba(167,139,250,.12)),
+        #111;
+    text-align: center;
+    padding: 20px;
+}
+
+.memory-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(145deg,#170910,#0c0910);
+    border: 1px solid rgba(214,160,173,.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px;
+}
+
+.memory-back p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    line-height: 1.5;
+    color: #eee;
+}
+
+/* ---------- LESSONS ---------- */
+
+.lessons {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.lesson {
+    padding: 35px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.025);
+    border: 1px solid rgba(255,255,255,.07);
+}
+
+.lesson-number {
+    color: var(--red);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+}
+
+.lesson h3 {
+    margin: 15px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+}
+
+.lesson p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ---------- FLOWERS ---------- */
+
+.flower-section {
+    text-align: center;
+}
+
+.garden {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+.flower {
+    width: 90px;
+    height: 130px;
+    cursor: pointer;
+    position: relative;
+    transition: .4s;
+}
+
+.flower:hover {
+    transform: translateY(-10px);
+}
+
+.flower-head {
+    position: absolute;
+    top: 5px;
+    left: 15px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 5%, var(--rose) 20%, var(--red) 70%);
+    box-shadow: 0 0 30px rgba(185,28,60,.3);
+}
+
+.flower-stem {
+    position: absolute;
+    width: 4px;
+    height: 70px;
+    background: #556b48;
+    left: 43px;
+    top: 55px;
+}
+
+.flower-note {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.75);
+    backdrop-filter: blur(12px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    padding: 25px;
+}
+
+.flower-note.active {
+    display: flex;
+}
+
+.note-box {
+    max-width: 500px;
+    width: 100%;
+    padding: 50px 35px;
+    border-radius: 25px;
+    background: linear-gradient(145deg,#180a11,#100c18);
+    border: 1px solid rgba(214,160,173,.3);
+    text-align: center;
+}
+
+.note-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.note-box p {
+    color: #cfc5cb;
+    line-height: 1.8;
+}
+
+.close-note {
+    margin-top: 30px;
+    background: none;
+    border: 1px solid #555;
+    color: white;
+    border-radius: 30px;
+    padding: 10px 25px;
+    cursor: pointer;
+}
+
+/* ---------- LETTER ---------- */
+
+.letter {
+    max-width: 800px;
+    margin: auto;
+    padding: 60px 45px;
+    background:
+        linear-gradient(rgba(255,255,255,.035),rgba(255,255,255,.015));
+    border: 1px solid rgba(214,160,173,.18);
+    border-radius: 25px;
+    box-shadow: 0 30px 100px rgba(0,0,0,.3);
+}
+
+.letter p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    line-height: 1.9;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+.signature {
+    margin-top: 40px;
+    text-align: right;
+    color: var(--rose);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+}
+
+/* ---------- END ---------- */
+
+.final {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.final h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px,9vw,100px);
+    font-weight: 500;
+}
+
+.final h2 span {
+    color: var(--red);
+    font-style: italic;
+}
+
+.final p {
+    max-width: 550px;
+    margin: 30px auto;
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.final-date {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 10px;
+}
+
+/* ---------- REVEAL ---------- */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- MOBILE ---------- */
+
+@media(max-width: 700px) {
+
+    section {
+        padding: 90px 6%;
+    }
+
+    .counter-grid,
+    .memory-grid,
+    .lessons {
+        grid-template-columns: 1fr;
+    }
+
+    .memory {
+        height: 420px;
+    }
+
+    .timeline::before {
+        left: 10px;
+    }
+
+    .timeline-item,
+    .timeline-item:nth-child(even) {
+        width: 100%;
+        left: 0;
+        text-align: left;
+        padding-left: 35px;
+    }
+
+    .letter {
+        padding: 40px 25px;
+    }
+
+    .letter p {
+        font-size: 20px;
+    }
+
+    .garden {
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+</div>
+
+<div class="particles" id="particles"></div>
+
+
+<!-- ================= HERO ================= -->
+
+<header class="hero">
+
+    <div class="hero-content">
+
+        <div class="small-title">
+            A little something for Oshu
+        </div>
+
+        <h1>
+            Oshu <span>×</span> Achu
+        </h1>
+
+        <div class="hero-subtitle">
+            SIX MONTHS OF US
+        </div>
+
+        <div class="date">
+            MARCH 22 — AUGUST 22
+        </div>
+
+        <button class="enter-btn"
+                onclick="document.getElementById('begin').scrollIntoView()">
+            ENTER OUR LITTLE UNIVERSE
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ================= INTRO ================= -->
+
+<section id="begin" class="intro reveal">
+
+    <div class="section-label">
+        01 — Begin
+    </div>
+
+    <h2 class="section-title">
+        Six months.<br>
+        <span>One story.</span>
+    </h2>
+
+    <p class="intro-text">
+        This isn't another list of reasons.
+        It isn't another collection of letters.
+        Those already exist somewhere outside this screen.
+
+        <br><br>
+
+        This is simply a little place for our memories,
+        the moments that made us laugh,
+        the moments that taught us something,
+        and the six months that somehow became
+        a story of their own.
+    </p>
+
+</section>
+
+
+<!-- ================= COUNTERS ================= -->
+
+<section class="reveal">
+
+    <div class="section-label">
+        02 — Us
+    </div>
+
+    <h2 class="section-title">
+        A few numbers,
+        <span>one feeling.</span>
+    </h2>
+
+    <div class="counter-grid">
+
+        <div class="counter">
+            <div class="counter-number">6</div>
+            <div class="counter-label">Months</div>
+        </div>
+
+        <div class="counter">
+            <div class="counter-number">∞</div>
+            <div class="counter-label">Memories</div>
+        </div>
+
+        <div class="counter">
+            <div class="counter-number">1</div>
+            <div class="counter-label">Us</div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TIMELINE ================= -->
+
+<section class="reveal">
+
+    <div class="section-label">
+        03 — Our Story
+    </div>
+
+    <h2 class="section-title">
+        Where it <span>began.</span>
+    </h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="timeline-date">PLACEHOLDER</div>
+                <h3>The Beginning</h3>
+                <p>
+                    Add the story of how everything started here.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="timeline-date">PLACEHOLDER</div>
+                <h3>The Moment</h3>
+                <p>
+                    Add an important memory from your relationship.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="timeline-date">PLACEHOLDER</div>
+                <h3>A Memory</h3>
+                <p>
+                    Add a funny, cute, emotional or unforgettable moment.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="timeline-date">PLACEHOLDER</div>
+                <h3>Another Chapter</h3>
+                <p>
+                    Add another milestone here.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="timeline-date">MARCH 22</div>
+                <h3>Us</h3>
+                <p>
+                    The day our six-month story officially began.
+                </p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-card">
+                <div class="timeline-date">AUGUST 22</div>
+                <h3>Six Months</h3>
+                <p>
+                    And somehow, we're here.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MEMORIES ================= -->
+
+<section class="reveal">
+
+    <div class="section-label">
+        04 — Memories
+    </div>
+
+    <h2 class="section-title">
+        Six little pieces of <span>us.</span>
+    </h2>
+
+    <p style="color:#999;margin-bottom:35px;font-size:13px;">
+        Tap each photo.
+    </p>
+
+    <div class="memory-grid">
+
+        <!-- PHOTO 1 -->
+        <div class="memory" onclick="this.classList.toggle('flipped')">
+            <div class="memory-inner">
+
+                <div class="memory-front">
+                    <div class="photo-placeholder">
+                        PHOTO 01
+                    </div>
+                </div>
+
+                <div class="memory-back">
+                    <p>
+                        PLACEHOLDER MEMORY
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- PHOTO 2 -->
+        <div class="memory" onclick="this.classList.toggle('flipped')">
+            <div class="memory-inner">
+
+                <div class="memory-front">
+                    <div class="photo-placeholder">
+                        PHOTO 02
+                    </div>
+                </div>
+
+                <div class="memory-back">
+                    <p>
+                        PLACEHOLDER MEMORY
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- PHOTO 3 -->
+        <div class="memory" onclick="this.classList.toggle('flipped')">
+            <div class="memory-inner">
+
+                <div class="memory-front">
+                    <div class="photo-placeholder">
+                        PHOTO 03
+                    </div>
+                </div>
+
+                <div class="memory-back">
+                    <p>
+                        PLACEHOLDER MEMORY
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- PHOTO 4 -->
+        <div class="memory" onclick="this.classList.toggle('flipped')">
+            <div class="memory-inner">
+
+                <div class="memory-front">
+                    <div class="photo-placeholder">
+                        PHOTO 04
+                    </div>
+                </div>
+
+                <div class="memory-back">
+                    <p>
+                        PLACEHOLDER MEMORY
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- PHOTO 5 -->
+        <div class="memory" onclick="this.classList.toggle('flipped')">
+            <div class="memory-inner">
+
+                <div class="memory-front">
+                    <div class="photo-placeholder">
+                        PHOTO 05
+                    </div>
+                </div>
+
+                <div class="memory-back">
+                    <p>
+                        PLACEHOLDER MEMORY
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- PHOTO 6 -->
+        <div class="memory" onclick="this.classList.toggle('flipped')">
+            <div class="memory-inner">
+
+                <div class="memory-front">
+                    <div class="photo-placeholder">
+                        PHOTO 06
+                    </div>
+                </div>
+
+                <div class="memory-back">
+                    <p>
+                        PLACEHOLDER MEMORY
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= THINGS LEARNED ================= -->
+
+<section class="reveal">
+
+    <div class="section-label">
+        05 — Growing
+    </div>
+
+    <h2 class="section-title">
+        Things I've <span>learned.</span>
+    </h2>
+
+    <div class="lessons">
+
+        <div class="lesson">
+            <div class="lesson-number">01</div>
+            <h3>Listen.</h3>
+            <p>
+                Sometimes caring isn't about having the perfect answer.
+                Sometimes it's simply about listening and understanding.
+            </p>
+        </div>
+
+        <div class="lesson">
+            <div class="lesson-number">02</div>
+            <h3>Protect what matters.</h3>
+            <p>
+                Some things belong between two people.
+                Trust means knowing what should stay private.
+            </p>
+        </div>
+
+        <div class="lesson">
+            <div class="lesson-number">03</div>
+            <h3>Show it.</h3>
+            <p>
+                Love isn't only something you say.
+                It's something you show through the little things.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SIX FLOWERS ================= -->
+
+<section class="flower-section reveal">
+
+    <div class="section-label">
+        06 — Six Months
+    </div>
+
+    <h2 class="section-title">
+        Six flowers for <span>six months.</span>
+    </h2>
+
+    <p class="intro-text">
+        Each one holds a little memory.
+        Tap them.
+    </p>
+
+    <div class="garden">
+
+        <div class="flower" onclick="openFlower(0)">
+            <div class="flower-head"></div>
+            <div class="flower-stem"></div>
+        </div>
+
+        <div class="flower" onclick="openFlower(1)">
+            <div class="flower-head"></div>
+            <div class="flower-stem"></div>
+        </div>
+
+        <div class="flower" onclick="openFlower(2)">
+            <div class="flower-head"></div>
+            <div class="flower-stem"></div>
+        </div>
+
+        <div class="flower" onclick="openFlower(3)">
+            <div class="flower-head"></div>
+            <div class="flower-stem"></div>
+        </div>
+
+        <div class="flower" onclick="openFlower(4)">
+            <div class="flower-head"></div>
+            <div class="flower-stem"></div>
+        </div>
+
+        <div class="flower" onclick="openFlower(5)">
+            <div class="flower-head"></div>
+            <div class="flower-stem"></div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FLOWER POPUP -->
+
+<div class="flower-note" id="flowerNote">
+
+    <div class="note-box">
+
+        <h3 id="flowerTitle">
+            Month One
+        </h3>
+
+        <p id="flowerText">
+            PLACEHOLDER MEMORY
+        </p>
+
+        <button class="close-note"
+                onclick="closeFlower()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= LETTER ================= -->
+
+<section class="reveal">
+
+    <div class="section-label">
+        07 — From Me
+    </div>
+
+    <h2 class="section-title">
+        One little <span>letter.</span>
+    </h2>
+
+    <div class="letter">
+
+        <p>
+            Dear Oshu,
+        </p>
+
+        <p>
+            Six months.
+        </p>
+
+        <p>
+            It's honestly crazy looking back at everything
+            that brought us here. There have been happy moments,
+            difficult moments, memories I'll never forget,
+            and moments that taught me things I needed to learn.
+        </p>
+
+        <p>
+            I know I'm not perfect, and I know there are things
+            I could have handled better. But one thing these
+            months have taught me is that caring about someone
+            isn't just about saying you care.
+        </p>
+
+        <p>
+            It's about listening.
+            It's about understanding.
+            It's about protecting their trust.
+            And it's about showing up.
+        </p>
+
+        <p>
+            So this website isn't meant to promise some perfect
+            future. It's simply my little way of celebrating
+            the six months we've shared and everything that
+            makes our story ours.
+        </p>
+
+        <p>
+            Thank you for every laugh, every memory,
+            every conversation, every silly moment,
+            and every little part of these six months.
+        </p>
+
+        <p>
+            Here's to this chapter.
+        </p>
+
+        <div class="signature">
+            — Achu ❤️
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FINAL ================= -->
+
+<section class="final reveal">
+
+    <div>
+
+        <div class="section-label">
+            08 — The End
+        </div>
+
+        <h2>
+            Six months.<br>
+            <span>Still us.</span>
+        </h2>
+
+        <p>
+            Whatever the next chapters look like,
+            I'll always be grateful that this chapter
+            happened.
+        </p>
+
+        <div class="final-date">
+            MARCH 22 — AUGUST 22
+        </div>
+
+        <div style="
+            margin-top:45px;
+            font-family:'Cormorant Garamond',serif;
+            font-size:30px;
+            color:#d6a0ad;
+        ">
+            Happy 6 Months, Oshu. ❤️
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* ================= PARTICLES ================= */
+
+const particleContainer =
+    document.getElementById("particles");
+
+for(let i = 0; i < 70; i++) {
+
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+
+    particle.style.left =
+        Math.random() * 100 + "%";
+
+    particle.style.animationDuration =
+        (8 + Math.random() * 15) + "s";
+
+    particle.style.animationDelay =
+        Math.random() * 10 + "s";
+
+    particle.style.width =
+        particle.style.height =
+        (1 + Math.random() * 3) + "px";
+
+    particleContainer.appendChild(particle);
+}
+
+
+/* ================= SCROLL REVEALS ================= */
+
+const observer = new IntersectionObserver(
+    entries => {
+
+        entries.forEach(entry => {
+
+            if(entry.isIntersecting) {
+                entry.target.classList.add("visible");
+            }
+
+        });
+
+    },
+    {
+        threshold: .12
+    }
+);
+
+document.querySelectorAll(".reveal")
+    .forEach(el => observer.observe(el));
+
+
+/* ================= FLOWER NOTES ================= */
+
+const flowerMemories = [
+
+    {
+        title: "Month One 🌹",
+        text: "PLACEHOLDER — Add a special memory from your first month."
+    },
+
+    {
+        title: "Month Two 🌷",
+        text: "PLACEHOLDER — Add a memory from your second month."
+    },
+
+    {
+        title: "Month Three 🌸",
+        text: "PLACEHOLDER — Add a memory from your third month."
+    },
+
+    {
+        title: "Month Four 🌹",
+        text: "PLACEHOLDER — Add a memory from your fourth month."
+    },
+
+    {
+        title: "Month Five 🌷",
+        text: "PLACEHOLDER — Add a memory from your fifth month."
+    },
+
+    {
+        title: "Month Six ❤️",
+        text: "PLACEHOLDER — Add something special about reaching six months."
+    }
+
+];
+
+function openFlower(index) {
+
+    document.getElementById("flowerTitle")
+        .textContent =
+        flowerMemories[index].title;
+
+    document.getElementById("flowerText")
+        .textContent =
+        flowerMemories[index].text;
+
+    document.getElementById("flowerNote")
+        .classList.add("active");
+}
+
+function closeFlower() {
+
+    document.getElementById("flowerNote")
+        .classList.remove("active");
+}
+
+
+/* ================= ESCAPE KEY ================= */
+
+document.addEventListener("keydown", e => {
+
+    if(e.key === "Escape") {
+        closeFlower();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
